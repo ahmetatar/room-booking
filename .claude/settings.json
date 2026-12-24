@@ -1,0 +1,9 @@
+{
+  "enabledPlugins": {
+    "acproof@acproof": true,
+    "acproof-ui@acproof": true,
+    "acproof-design@acproof": true,
+    "acproof-pr@acproof": true,
+    "acproof-dashboard@acproof": true
+  }
+}
