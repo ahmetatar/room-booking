@@ -1,0 +1,10 @@
+{
+  "approvedBy": "Ahmet Atar",
+  "approvedAt": "2026-12-24T16:59:32.349Z",
+  "files": {
+    "docs/design/DESIGN.md": "3da1f78549133a5ca1b407c66176ab5095a0904b090e985090e99db2c58f3a68",
+    "docs/design/specimen.html": "a01d645fc2611e81a347ed95c5d049e011d22038fda811359e9cb4e3749094f0",
+    "docs/design/tokens.json": "cf7fc18b24eb653739942997f29c711ead4830e4834bc540eeb1f328123b21c1",
+    "src/design/tokens.css": "933a65920b6d513d4ee009a383d432fb628e94b69c4951e52f27b463d8d05c08"
+  }
+}
