@@ -1,0 +1,29 @@
+{
+  "base": "main",
+  "featuresDir": "docs/features",
+  "gates": [
+    "npm run lint",
+    "npm run build",
+    "npm test"
+  ],
+  "testRoots": [
+    "e2e"
+  ],
+  "runTarget": "{path}",
+  "watchPaths": [],
+  "featureBranch": "feature/",
+  "loop": true,
+  "maxIterations": 10,
+  "commandTimeout": 600,
+  "extensions": {
+    "ui": {
+      "version": "2.2.0"
+    },
+    "design": {
+      "version": "2.0.1"
+    },
+    "pr": {
+      "version": "2.1.0"
+    }
+  }
+}
