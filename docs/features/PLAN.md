@@ -25,6 +25,12 @@ The office is in Istanbul and all times are Istanbul time. The list of rooms is 
 and comes with the app. There is no login: anyone can book, and anyone can cancel.
 No emails, no recurring bookings, no admin screens.
 
+Answers to the open questions (2026-12-25):
+
+- The app's text is in English.
+- A room can be booked at most 30 days ahead of today; a later day is refused with the reason.
+- The app comes with a sample list of rooms for now; the office's real list replaces it later.
+
 ## Features
 
 ### `rooms` See and filter the rooms
@@ -32,12 +38,22 @@ No emails, no recurring bookings, no admin screens.
 The fixed list of rooms that comes with the app, each with its capacity and equipment (screen, whiteboard, video
 conferencing). The list can be narrowed by number of people and needed equipment.
 
+The sample list:
+
+| Room | Capacity | Equipment |
+|---|---|---|
+| Room A | 4 | screen |
+| Room B | 6 | whiteboard |
+| Room C | 8 | screen, whiteboard |
+| Room D | 12 | screen, video conferencing |
+| Room E | 20 | screen, whiteboard, video conferencing |
+
 ### `book-room` Book a room
 
 - **Depends:** `rooms`
 
 A form takes a name, a title, a day, and a start and end time, and stores the booking. Enforces the time rules in
-Istanbul time and no overlap in a room, also for simultaneous requests. A refused booking says why.
+Istanbul time, the 30-day limit, and no overlap in a room, also for simultaneous requests. A refused booking says why.
 
 ### `day-view` See a day's bookings for all rooms
 
