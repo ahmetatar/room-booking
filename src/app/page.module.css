@@ -43,6 +43,10 @@
   border: 0;
 }
 
+.equipment legend {
+  padding: 0;
+}
+
 .option {
   display: flex;
   align-items: center;
