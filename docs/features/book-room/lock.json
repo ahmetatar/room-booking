@@ -1,0 +1,64 @@
+{
+  "feature": "book-room",
+  "approvedBy": "Ahmet Atar",
+  "approvedAt": "2026-12-25T11:44:32.455Z",
+  "files": {
+    "docs/features/book-room/spec.md": "b061b5450ae0f8f75d3d827622a7ef9ef418ba49f49b568ce9c3e9b9ad64e025",
+    "e2e/acceptance/book-room/altered.spec.ts": "6bde5bce64979ae2a0b1bfd55b05a1d0b33186b22993e38d9602e7aa72309c4e",
+    "e2e/acceptance/book-room/book-link.spec.ts": "845a0b063ca1b03e46e2f44d5bd8de65f1c4170b98f66cb9a62607de6650f83c",
+    "e2e/acceptance/book-room/book.spec.ts": "95e528deb22e230dd0f52a1ea6befe71a76b57cc063993c8bc6ab3b965f1ab9c",
+    "e2e/acceptance/book-room/correct.spec.ts": "72f9fee49b2ceff4c8613377f1cddc2be1555ad61a5a68da8c1bc3eb1e3cfe7f",
+    "e2e/acceptance/book-room/double-press.spec.ts": "c0a053133eebf700d8e5d7b5932627d0800e735181838d64f03ee1a06422db81",
+    "e2e/acceptance/book-room/first-reason.spec.ts": "0a7dffe4b6098f7b3781b4c004bf651b6b3d3d7377c69a166b776c540b4a9ea0",
+    "e2e/acceptance/book-room/fresh-form.spec.ts": "579b911b8d98d92c52638026f6737545a611cadc9bc030b7c54d243fba3fd009",
+    "e2e/acceptance/book-room/istanbul.spec.ts": "65d2415dc475a3e2dd5e370b8f405b9cd4d98c6393fd8f9c97ea1ea113eb6cba",
+    "e2e/acceptance/book-room/length.spec.ts": "15762f4580507bb82b804d14d78825178c9b8b61f0ba20de41195f089c96f2b2",
+    "e2e/acceptance/book-room/limit.spec.ts": "28326440674ce2a7e5e48db808742a8a68fb67fd34411fc94f48b0d908b7cf8f",
+    "e2e/acceptance/book-room/missing.spec.ts": "1f67227d8ca0c4549820f18864ed67d05d943c79dafb35b2c4cd5d67da4a0b24",
+    "e2e/acceptance/book-room/names.spec.ts": "ede1ed201b5def99667a4aa9d5c5201d78deabc7ba71c1b095718e2d863ba73b",
+    "e2e/acceptance/book-room/no-overlap.spec.ts": "4d393f976eee4459a3ccbd9bcddf505ab2d83fd686ea98fa7990e519023e9958",
+    "e2e/acceptance/book-room/options.spec.ts": "d75fc99120c051ccef63cee05d3b63afdbc3c5a9331185ec6cb269ca014e06cb",
+    "e2e/acceptance/book-room/overlap.spec.ts": "37a89ee7d43b209ef0ccf0f1b00d96b96302ce6536adac64fa8fd917f151e156",
+    "e2e/acceptance/book-room/past.spec.ts": "305da370012ba7bcd3bbaea7bee5fcad7aaeb217832ac53b564933fb2e8417a8",
+    "e2e/acceptance/book-room/simultaneous.spec.ts": "92d4ee635e3f128a6fdfe27431c833ba8d73dbf403f426b705bda55a327dba69",
+    "e2e/acceptance/book-room/text-length.spec.ts": "84640e63a96686257167dc2715fb4e75da4d315d5b5b93c624904fc4390ae195",
+    "e2e/acceptance/book-room/unknown-room.spec.ts": "18600d6f8aa810b0ba0eb441203d2564efcadfbabc03bf90a7f4546ca3b7d65e"
+  },
+  "tests": {
+    "e2e": {
+      "mode": "040000",
+      "object": "208e55fa3876ba8b71e3b59c6c638c03e7ca2b3a"
+    }
+  },
+  "gates": [
+    "npm run lint",
+    "npm run build",
+    "npm test"
+  ],
+  "extensions": [
+    "design",
+    "pr",
+    "ui"
+  ],
+  "redExitCodes": {
+    "AC-01": 1,
+    "AC-02": 1,
+    "AC-03": 1,
+    "AC-04": 1,
+    "AC-05": 1,
+    "AC-06": 1,
+    "AC-07": 1,
+    "AC-08": 1,
+    "AC-09": 1,
+    "AC-10": 1,
+    "AC-11": 1,
+    "AC-12": 1,
+    "AC-13": 1,
+    "AC-14": 1,
+    "AC-15": 1,
+    "AC-16": 1,
+    "AC-17": 1,
+    "AC-18": 1,
+    "AC-19": 1
+  }
+}
