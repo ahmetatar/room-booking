@@ -1,0 +1,185 @@
+{
+  "feature": "rooms",
+  "commit": "e947f57960b0ce877b13a507f86b08d40acf0752",
+  "lockHash": "6792e0b7e5cab3e5199706bd5c2dbc3e0c89ec96f0a35948099c75aca27a5cde",
+  "createdAt": "2026-12-25T09:45:05.951Z",
+  "gates": [
+    {
+      "command": "npm run lint",
+      "code": 0,
+      "output": ""
+    },
+    {
+      "command": "npm run build",
+      "code": 0,
+      "output": ""
+    },
+    {
+      "command": "npm test",
+      "code": 0,
+      "output": ""
+    },
+    {
+      "command": "acproof design lint",
+      "code": 0,
+      "output": ""
+    }
+  ],
+  "tests": {
+    "e2e": {
+      "mode": "040000",
+      "object": "b10aec4944ee0f56fb0d185ea1feacd2ee870042"
+    }
+  },
+  "regressions": [],
+  "acs": [
+    {
+      "id": "AC-01",
+      "title": "All rooms are listed with their capacity and equipment",
+      "type": "e2e",
+      "tests": [
+        "e2e/acceptance/rooms/list.spec.ts"
+      ],
+      "run": "node_modules/.bin/playwright test -c e2e/playwright.config.ts e2e/acceptance/rooms/list.spec.ts",
+      "code": 0,
+      "output": "[WebServer] ⚠ Warning: Next.js ignored pnpm-lock.yaml in /Users/aatar because it is outside the current Git repository (/Users/aatar/Desktop/Repos/room-booking).\n[WebServer]  To use this directory, set `turbopack.root` in your Next.js config.\n[WebServer] \n\nRunning 1 test using 1 worker\n\n  ✓  1 [chromium] › e2e/acceptance/rooms/list.spec.ts:12:1 › all rooms are listed with their capacity and equipment (396ms)\n\n  1 passed (2.4s)",
+      "verdict": "pending",
+      "reason": "waiting for the evaluator"
+    },
+    {
+      "id": "AC-02",
+      "title": "The list is narrowed by number of people",
+      "type": "e2e",
+      "tests": [
+        "e2e/acceptance/rooms/filter-people.spec.ts"
+      ],
+      "run": "node_modules/.bin/playwright test -c e2e/playwright.config.ts e2e/acceptance/rooms/filter-people.spec.ts",
+      "code": 0,
+      "output": "[WebServer] ⚠ Warning: Next.js ignored pnpm-lock.yaml in /Users/aatar because it is outside the current Git repository (/Users/aatar/Desktop/Repos/room-booking).\n[WebServer]  To use this directory, set `turbopack.root` in your Next.js config.\n[WebServer] \n\nRunning 1 test using 1 worker\n\n  ✓  1 [chromium] › e2e/acceptance/rooms/filter-people.spec.ts:4:1 › the list is narrowed by number of people (1.8s)\n\n  1 passed (3.8s)",
+      "verdict": "pending",
+      "reason": "waiting for the evaluator"
+    },
+    {
+      "id": "AC-03",
+      "title": "The list is narrowed to rooms with all the needed equipment",
+      "type": "e2e",
+      "tests": [
+        "e2e/acceptance/rooms/filter-equipment.spec.ts"
+      ],
+      "run": "node_modules/.bin/playwright test -c e2e/playwright.config.ts e2e/acceptance/rooms/filter-equipment.spec.ts",
+      "code": 0,
+      "output": "[WebServer] ⚠ Warning: Next.js ignored pnpm-lock.yaml in /Users/aatar because it is outside the current Git repository (/Users/aatar/Desktop/Repos/room-booking).\n[WebServer]  To use this directory, set `turbopack.root` in your Next.js config.\n[WebServer] \n\nRunning 5 tests using 1 worker\n\n  ✓  1 [chromium] › e2e/acceptance/rooms/filter-equipment.spec.ts:14:3 › rooms with screen (1.6s)\n  ✓  2 [chromium] › e2e/acceptance/rooms/filter-equipment.spec.ts:14:3 › rooms with whiteboard (1.4s)\n  ✓  3 [chromium] › e2e/acceptance/rooms/filter-equipment.spec.ts:14:3 › rooms with video (1.4s)\n  ✓  4 [chromium] › e2e/acceptance/rooms/filter-equipment.spec.ts:14:3 › rooms with screen and whiteboard (1.5s)\n  ✓  5 [chromium] › e2e/acceptance/rooms/filter-equipment.spec.ts:14:3 › rooms with screen and whiteboard and video (1.9s)\n\n  5 passed (9.9s)",
+      "verdict": "pending",
+      "reason": "waiting for the evaluator"
+    },
+    {
+      "id": "AC-04",
+      "title": "Number of people and equipment narrow the list together",
+      "type": "e2e",
+      "tests": [
+        "e2e/acceptance/rooms/filter-combined.spec.ts"
+      ],
+      "run": "node_modules/.bin/playwright test -c e2e/playwright.config.ts e2e/acceptance/rooms/filter-combined.spec.ts",
+      "code": 0,
+      "output": "[WebServer] ⚠ Warning: Next.js ignored pnpm-lock.yaml in /Users/aatar because it is outside the current Git repository (/Users/aatar/Desktop/Repos/room-booking).\n[WebServer]  To use this directory, set `turbopack.root` in your Next.js config.\n[WebServer] \n\nRunning 1 test using 1 worker\n\n  ✓  1 [chromium] › e2e/acceptance/rooms/filter-combined.spec.ts:4:1 › number of people and equipment narrow the list together (788ms)\n\n  1 passed (2.8s)",
+      "verdict": "pending",
+      "reason": "waiting for the evaluator"
+    },
+    {
+      "id": "AC-05",
+      "title": "An address with filters opens the narrowed list",
+      "type": "e2e",
+      "tests": [
+        "e2e/acceptance/rooms/filter-link.spec.ts"
+      ],
+      "run": "node_modules/.bin/playwright test -c e2e/playwright.config.ts e2e/acceptance/rooms/filter-link.spec.ts",
+      "code": 0,
+      "output": "[WebServer] ⚠ Warning: Next.js ignored pnpm-lock.yaml in /Users/aatar because it is outside the current Git repository (/Users/aatar/Desktop/Repos/room-booking).\n[WebServer]  To use this directory, set `turbopack.root` in your Next.js config.\n[WebServer] \n\nRunning 1 test using 1 worker\n\n  ✓  1 [chromium] › e2e/acceptance/rooms/filter-link.spec.ts:4:1 › an address with filters opens the narrowed list (290ms)\n\n  1 passed (2.3s)",
+      "verdict": "pending",
+      "reason": "waiting for the evaluator"
+    },
+    {
+      "id": "AC-06",
+      "title": "Removing the filters lists all rooms again",
+      "type": "e2e",
+      "tests": [
+        "e2e/acceptance/rooms/filter-removed.spec.ts"
+      ],
+      "run": "node_modules/.bin/playwright test -c e2e/playwright.config.ts e2e/acceptance/rooms/filter-removed.spec.ts",
+      "code": 0,
+      "output": "[WebServer] ⚠ Warning: Next.js ignored pnpm-lock.yaml in /Users/aatar because it is outside the current Git repository (/Users/aatar/Desktop/Repos/room-booking).\n[WebServer]  To use this directory, set `turbopack.root` in your Next.js config.\n[WebServer] \n\nRunning 1 test using 1 worker\n\n  ✓  1 [chromium] › e2e/acceptance/rooms/filter-removed.spec.ts:4:1 › removing the filters lists all rooms again (498ms)\n\n  1 passed (2.5s)",
+      "verdict": "pending",
+      "reason": "waiting for the evaluator"
+    },
+    {
+      "id": "AC-07",
+      "title": "A message is shown when no room matches",
+      "type": "e2e",
+      "tests": [
+        "e2e/acceptance/rooms/no-match.spec.ts"
+      ],
+      "run": "node_modules/.bin/playwright test -c e2e/playwright.config.ts e2e/acceptance/rooms/no-match.spec.ts",
+      "code": 0,
+      "output": "[WebServer] ⚠ Warning: Next.js ignored pnpm-lock.yaml in /Users/aatar because it is outside the current Git repository (/Users/aatar/Desktop/Repos/room-booking).\n[WebServer]  To use this directory, set `turbopack.root` in your Next.js config.\n[WebServer] \n\nRunning 1 test using 1 worker\n\n  ✓  1 [chromium] › e2e/acceptance/rooms/no-match.spec.ts:4:1 › a message is shown when no room matches (908ms)\n\n  1 passed (2.9s)",
+      "verdict": "pending",
+      "reason": "waiting for the evaluator"
+    },
+    {
+      "id": "AC-08",
+      "title": "A number of people that is not valid is refused with the reason",
+      "type": "e2e",
+      "tests": [
+        "e2e/acceptance/rooms/invalid-people.spec.ts"
+      ],
+      "run": "node_modules/.bin/playwright test -c e2e/playwright.config.ts e2e/acceptance/rooms/invalid-people.spec.ts",
+      "code": 0,
+      "output": "[WebServer] ⚠ Warning: Next.js ignored pnpm-lock.yaml in /Users/aatar because it is outside the current Git repository (/Users/aatar/Desktop/Repos/room-booking).\n[WebServer]  To use this directory, set `turbopack.root` in your Next.js config.\n[WebServer] \n\nRunning 7 tests using 1 worker\n\n  ✓  1 [chromium] › e2e/acceptance/rooms/invalid-people.spec.ts:14:3 › 0 people is refused (762ms)\n  ✓  2 [chromium] › e2e/acceptance/rooms/invalid-people.spec.ts:14:3 › -1 people is refused (1.2s)\n  ✓  3 [chromium] › e2e/acceptance/rooms/invalid-people.spec.ts:14:3 › 2.5 people is refused (901ms)\n  ✓  4 [chromium] › e2e/acceptance/rooms/invalid-people.spec.ts:14:3 › 6.0 people is refused (1.4s)\n  ✓  5 [chromium] › e2e/acceptance/rooms/invalid-people.spec.ts:14:3 › 1e1 people is refused (726ms)\n  ✓  6 [chromium] › e2e/acceptance/rooms/invalid-people.spec.ts:14:3 › abc people is refused (876ms)\n  ✓  7 [chromium] › e2e/acceptance/rooms/invalid-people.spec.ts:24:1 › text in the address instead of a number is refused (246ms)\n\n  7 passed (8.1s)",
+      "verdict": "pending",
+      "reason": "waiting for the evaluator"
+    },
+    {
+      "id": "AC-09",
+      "title": "Unknown equipment in the address is ignored",
+      "type": "e2e",
+      "tests": [
+        "e2e/acceptance/rooms/unknown-equipment.spec.ts"
+      ],
+      "run": "node_modules/.bin/playwright test -c e2e/playwright.config.ts e2e/acceptance/rooms/unknown-equipment.spec.ts",
+      "code": 0,
+      "output": "[WebServer] ⚠ Warning: Next.js ignored pnpm-lock.yaml in /Users/aatar because it is outside the current Git repository (/Users/aatar/Desktop/Repos/room-booking).\n[WebServer]  To use this directory, set `turbopack.root` in your Next.js config.\n[WebServer] \n\nRunning 1 test using 1 worker\n\n  ✓  1 [chromium] › e2e/acceptance/rooms/unknown-equipment.spec.ts:4:1 › unknown equipment in the address is ignored (293ms)\n\n  1 passed (2.4s)",
+      "verdict": "pending",
+      "reason": "waiting for the evaluator"
+    },
+    {
+      "id": "AC-10",
+      "title": "The filter fields have names for assistive technology",
+      "type": "e2e",
+      "tests": [
+        "e2e/acceptance/rooms/field-names.spec.ts"
+      ],
+      "run": "node_modules/.bin/playwright test -c e2e/playwright.config.ts e2e/acceptance/rooms/field-names.spec.ts",
+      "code": 0,
+      "output": "[WebServer] ⚠ Warning: Next.js ignored pnpm-lock.yaml in /Users/aatar because it is outside the current Git repository (/Users/aatar/Desktop/Repos/room-booking).\n[WebServer]  To use this directory, set `turbopack.root` in your Next.js config.\n[WebServer] \n\nRunning 1 test using 1 worker\n\n  ✓  1 [chromium] › e2e/acceptance/rooms/field-names.spec.ts:3:1 › the filter fields have names for assistive technology (287ms)\n\n  1 passed (2.3s)",
+      "verdict": "pending",
+      "reason": "waiting for the evaluator"
+    },
+    {
+      "id": "AC-11",
+      "title": "Going back and forward restores the list and the fields",
+      "type": "e2e",
+      "tests": [
+        "e2e/acceptance/rooms/back-forward.spec.ts"
+      ],
+      "run": "node_modules/.bin/playwright test -c e2e/playwright.config.ts e2e/acceptance/rooms/back-forward.spec.ts",
+      "code": 0,
+      "output": "[WebServer] ⚠ Warning: Next.js ignored pnpm-lock.yaml in /Users/aatar because it is outside the current Git repository (/Users/aatar/Desktop/Repos/room-booking).\n[WebServer]  To use this directory, set `turbopack.root` in your Next.js config.\n[WebServer] \n\nRunning 1 test using 1 worker\n\n  ✓  1 [chromium] › e2e/acceptance/rooms/back-forward.spec.ts:4:1 › going back and forward restores the list and the fields (950ms)\n\n  1 passed (3.0s)",
+      "verdict": "pending",
+      "reason": "waiting for the evaluator"
+    }
+  ],
+  "signoffs": {},
+  "evaluator": {
+    "ran": false,
+    "pending": true
+  }
+}
