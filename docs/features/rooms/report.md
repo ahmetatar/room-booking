@@ -4,7 +4,7 @@
 
 - Commit: `d43697acb4adab4c073e3edd325e1acc4ab3c7d6`
 - Created: 2026-12-25T09:46:04.393Z
-- Evaluator: pending
+- Evaluator: ran 2026-12-25T09:49:47.238Z
 
 ## Gates
 
@@ -25,21 +25,21 @@
 
 | AC | Type | Test exit | Verdict |
 |---|---|---|---|
-| AC-01 | e2e | 0 | pending |
-| AC-02 | e2e | 0 | pending |
-| AC-03 | e2e | 0 | pending |
-| AC-04 | e2e | 0 | pending |
-| AC-05 | e2e | 0 | pending |
-| AC-06 | e2e | 0 | pending |
-| AC-07 | e2e | 0 | pending |
-| AC-08 | e2e | 0 | pending |
-| AC-09 | e2e | 0 | pending |
-| AC-10 | e2e | 0 | pending |
-| AC-11 | e2e | 0 | pending |
+| AC-01 | e2e | 0 | pass |
+| AC-02 | e2e | 0 | pass |
+| AC-03 | e2e | 0 | pass |
+| AC-04 | e2e | 0 | pass |
+| AC-05 | e2e | 0 | pass |
+| AC-06 | e2e | 0 | pass |
+| AC-07 | e2e | 0 | pass |
+| AC-08 | e2e | 0 | pass |
+| AC-09 | e2e | 0 | pass |
+| AC-10 | e2e | 0 | pass |
+| AC-11 | e2e | 0 | pass |
 
 ### AC-01: All rooms are listed with their capacity and equipment
 
-**Verdict:** pending — waiting for the evaluator
+**Verdict:** pass — In the running app (dev and production build) / lists Rooms A-E in order, and every name, capacity and equipment text matches the Rooms table; neither no-rooms nor people-error is present.
 
 `node_modules/.bin/playwright test -c e2e/playwright.config.ts e2e/acceptance/rooms/list.spec.ts` → exit 0
 
@@ -57,7 +57,7 @@ Running 1 test using 1 worker
 
 ### AC-02: The list is narrowed by number of people
 
-**Verdict:** pending — waiting for the evaluator
+**Verdict:** pass — Besides the test's 8, I entered 1, 4, 5, 6, 7, 12, 13 and 20: each listed exactly the rooms with that capacity or more, with the value in the address and still in the field. The locked test covers the state before the press, and the form only submits on the button or Enter.
 
 `node_modules/.bin/playwright test -c e2e/playwright.config.ts e2e/acceptance/rooms/filter-people.spec.ts` → exit 0
 
@@ -75,7 +75,7 @@ Running 1 test using 1 worker
 
 ### AC-03: The list is narrowed to rooms with all the needed equipment
 
-**Verdict:** pending — waiting for the evaluator
+**Verdict:** pass — I checked all seven combinations of the checkboxes, including two the test does not try (Screen+Video: D and E; Whiteboard+Video: E). All five rooms stayed listed before the press; after it the list, the equipment parameters and the checked boxes were right.
 
 `node_modules/.bin/playwright test -c e2e/playwright.config.ts e2e/acceptance/rooms/filter-equipment.spec.ts` → exit 0
 
@@ -97,7 +97,7 @@ Running 5 tests using 1 worker
 
 ### AC-04: Number of people and equipment narrow the list together
 
-**Verdict:** pending — waiting for the evaluator
+**Verdict:** pass — The test proves 10 with Screen and Whiteboard lists only Room E. In the running app other combinations also narrowed together: 8 with Whiteboard gave C and E, 9 with Video gave D and E, 13 with Screen gave E.
 
 `node_modules/.bin/playwright test -c e2e/playwright.config.ts e2e/acceptance/rooms/filter-combined.spec.ts` → exit 0
 
@@ -115,7 +115,7 @@ Running 1 test using 1 worker
 
 ### AC-05: An address with filters opens the narrowed list
 
-**Verdict:** pending — waiting for the evaluator
+**Verdict:** pass — Opening /?people=6&equipment=screen&equipment=whiteboard listed only C and E, with 6 in the field, Screen and Whiteboard checked and Video not. /?people=13&equipment=screen also opened with the right list and fields.
 
 `node_modules/.bin/playwright test -c e2e/playwright.config.ts e2e/acceptance/rooms/filter-link.spec.ts` → exit 0
 
@@ -133,7 +133,7 @@ Running 1 test using 1 worker
 
 ### AC-06: Removing the filters lists all rooms again
 
-**Verdict:** pending — waiting for the evaluator
+**Verdict:** pass — From /?people=10&equipment=video I emptied the field, unchecked Video and submitted with Enter (the test uses the button): Rooms A-E were listed in order with no people-error.
 
 `node_modules/.bin/playwright test -c e2e/playwright.config.ts e2e/acceptance/rooms/filter-removed.spec.ts` → exit 0
 
@@ -151,7 +151,7 @@ Running 1 test using 1 worker
 
 ### AC-07: A message is shown when no room matches
 
-**Verdict:** pending — waiting for the evaluator
+**Verdict:** pass — Entering 21 and 1000 listed no room and showed 'No rooms match these filters.' without people-error; 20 still listed Room E.
 
 `node_modules/.bin/playwright test -c e2e/playwright.config.ts e2e/acceptance/rooms/no-match.spec.ts` → exit 0
 
@@ -169,7 +169,7 @@ Running 1 test using 1 worker
 
 ### AC-08: A number of people that is not valid is refused with the reason
 
-**Verdict:** pending — waiting for the evaluator
+**Verdict:** pass — All six values, and also ' 8', '+3', an Arabic digit and HTML text, showed the exact message in color.feedback.danger (#b3261e light, #ffb4ab dark) and stayed in the field as entered. 0 and abc with Whiteboard, and the address with abc, listed B, C and E.
 
 `node_modules/.bin/playwright test -c e2e/playwright.config.ts e2e/acceptance/rooms/invalid-people.spec.ts` → exit 0
 
@@ -193,7 +193,7 @@ Running 7 tests using 1 worker
 
 ### AC-09: Unknown equipment in the address is ignored
 
-**Verdict:** pending — waiting for the evaluator
+**Verdict:** pass — /?equipment=projector&equipment=video listed D and E with only Video checked. Only unknown values (projector, SCREEN, empty) listed all five rooms.
 
 `node_modules/.bin/playwright test -c e2e/playwright.config.ts e2e/acceptance/rooms/unknown-equipment.spec.ts` → exit 0
 
@@ -211,7 +211,7 @@ Running 1 test using 1 worker
 
 ### AC-10: The filter fields have names for assistive technology
 
-**Verdict:** pending — waiting for the evaluator
+**Verdict:** pass — The accessibility tree of the running app has textbox 'Number of people', checkboxes 'Screen', 'Whiteboard' and 'Video conferencing', and button 'Show rooms'.
 
 `node_modules/.bin/playwright test -c e2e/playwright.config.ts e2e/acceptance/rooms/field-names.spec.ts` → exit 0
 
@@ -229,7 +229,7 @@ Running 1 test using 1 worker
 
 ### AC-11: Going back and forward restores the list and the fields
 
-**Verdict:** pending — waiting for the evaluator
+**Verdict:** pass — Two steps back and two forward through 8+Whiteboard and abc+Video, with an edit left unapplied, restored the list and fields from the address each time in Chromium, on dev and on the production build. Chromium reloaded the page each time, so the reset for a page kept in memory was read in the code, not seen running.
 
 `node_modules/.bin/playwright test -c e2e/playwright.config.ts e2e/acceptance/rooms/back-forward.spec.ts` → exit 0
 
