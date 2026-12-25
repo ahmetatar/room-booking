@@ -1,0 +1,48 @@
+{
+  "feature": "rooms",
+  "approvedBy": "Ahmet Atar",
+  "approvedAt": "2026-12-25T05:30:26.597Z",
+  "files": {
+    "docs/features/rooms/spec.md": "e581108fbb15ef99ef74223b78e25701532eaf746030e30fb54cc6e9e9a844c9",
+    "e2e/acceptance/rooms/back-forward.spec.ts": "9034202f74acdb467cc9fab4ac0e6354e4d50221de15c53d308535b80eba5244",
+    "e2e/acceptance/rooms/field-names.spec.ts": "2beb84100f1070fd66a7955fe08fd79cbb536eb4d3f65b805bb89a22d1acaaca",
+    "e2e/acceptance/rooms/filter-combined.spec.ts": "fa82c27cf1a87874abf6c24f4e9452e1c69161bc2190b1ec76f1b5c428e7340d",
+    "e2e/acceptance/rooms/filter-equipment.spec.ts": "55983dfe0fa9d0f333851443d24cd45a667101edcee4affc4c77b156de02e644",
+    "e2e/acceptance/rooms/filter-link.spec.ts": "9fb9bb3eb2c07fe852b17a64f74f897b71f6fa67f7373df60dee1bc3bb3a2c3d",
+    "e2e/acceptance/rooms/filter-people.spec.ts": "cb94e6bb9c5e2980be949dbfacbe3277a197a2eb1930914d092557af8ca309a2",
+    "e2e/acceptance/rooms/filter-removed.spec.ts": "b45a924f74c041b63721b9c0025641e069f896bd551669fd25d8fa0c0e88800b",
+    "e2e/acceptance/rooms/invalid-people.spec.ts": "7007f20171277d906b3b2c208794fc299f489fbfa40ba19c23e3cccf47fd0a5f",
+    "e2e/acceptance/rooms/list.spec.ts": "3fdeedaa41ef5ad9ced3d0cef5ac4a3d8521e567436d6b7fb89faa479f2bdf7d",
+    "e2e/acceptance/rooms/no-match.spec.ts": "7022e03a7fddcf88a5bad674e4bc67572f84314e6542a328aa50e587e4844a3e",
+    "e2e/acceptance/rooms/unknown-equipment.spec.ts": "30059cc7e650e4367b257208aabd44d0a9d62eef9fd47e0cdb3163680fe7cfae"
+  },
+  "tests": {
+    "e2e": {
+      "mode": "040000",
+      "object": "b10aec4944ee0f56fb0d185ea1feacd2ee870042"
+    }
+  },
+  "gates": [
+    "npm run lint",
+    "npm run build",
+    "npm test"
+  ],
+  "extensions": [
+    "design",
+    "pr",
+    "ui"
+  ],
+  "redExitCodes": {
+    "AC-01": 1,
+    "AC-02": 1,
+    "AC-03": 1,
+    "AC-04": 1,
+    "AC-05": 1,
+    "AC-06": 1,
+    "AC-07": 1,
+    "AC-08": 1,
+    "AC-09": 1,
+    "AC-10": 1,
+    "AC-11": 1
+  }
+}
