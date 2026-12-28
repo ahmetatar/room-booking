@@ -28,3 +28,11 @@ The agent's notes between sessions, newest last. Not locked. Read this and `git 
 - **Next:** read the evaluator's verdicts in `report.md`, fix any `fail`, then push and open the pull request
 - **Blocked on:** —
 - **Shortcuts:** —
+
+## 2026-12-28 13:09
+
+- **Did:** the evaluator failed `AC-06`: a changed request with the day `02027-03-16` could book a taken room, because the overlap check compares the day's text. A year with extra leading zeros is now refused with "Choose a day."; commit `f96d9ed`
+- **State:** `unevaluated` the gates and all AC tests pass; the evaluator has not judged this commit yet
+- **Next:** read the evaluator's verdicts in `report.md`, then push and open the pull request
+- **Blocked on:** —
+- **Shortcuts:** —
