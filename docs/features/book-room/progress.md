@@ -20,3 +20,11 @@ The agent's notes between sessions, newest last. Not locked. Read this and `git 
 - **Next:** what the human picks below, then the new pull request
 - **Blocked on:** how to go on after the rollback: build again from the spec, restore the two commits and have them evaluated, or open a pull request with only the spec from another branch
 - **Shortcuts:** —
+
+## 2026-12-28 13:03
+
+- **Did:** the human chose to build again from the spec, without the earlier commits. Built the rules (`src/lib/booking-rules.ts`), the storage (`src/lib/bookings.ts`) and the form (`src/app/book/`) in `3ef0830`. Each opened form has an id, so a booking sent twice before the JavaScript has loaded is made once. On the production build, checked typing, one press and two presses before the JavaScript has loaded
+- **State:** `unevaluated` the gates and all AC tests pass; the evaluator has not judged yet
+- **Next:** read the evaluator's verdicts in `report.md`, fix any `fail`, then push and open the pull request
+- **Blocked on:** —
+- **Shortcuts:** —
