@@ -27,9 +27,12 @@ function quarterHours(first: number, last: number): string[] {
   });
 }
 
-/** Days since 1 January 1970, or null when the text is not a real date. Date fields allow years of up to six digits. */
+/**
+ * Days since 1 January 1970, or null when the text is not a real date. Date fields allow years of up to six digits.
+ * A longer year has no leading zero: bookings are compared by the day's text, so a day must have only one spelling.
+ */
 function parseDay(text: string): number | null {
-  const match = /^([0-9]{4,6})-([0-9]{2})-([0-9]{2})$/.exec(text);
+  const match = /^([0-9]{4}|[1-9][0-9]{4,5})-([0-9]{2})-([0-9]{2})$/.exec(text);
   if (!match) return null;
   const [year, month, day] = match.slice(1).map(Number);
   const date = new Date(0);

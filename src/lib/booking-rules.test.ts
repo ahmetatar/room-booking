@@ -65,6 +65,8 @@ describe("refusalReason", () => {
     [{ day: "" }, "Choose a day."],
     [{ day: "16.03.2027" }, "Choose a day."],
     [{ day: "2027-02-29" }, "Choose a day."],
+    [{ day: "02027-03-16" }, "Choose a day."],
+    [{ day: "002027-03-16" }, "Choose a day."],
     [{ day: "2027-13-01" }, "Choose a day."],
     [{ day: "2027-03-00" }, "Choose a day."],
     [{ start: "" }, noTime],
