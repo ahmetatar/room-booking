@@ -43,8 +43,8 @@
       "run": "node_modules/.bin/playwright test -c e2e/playwright.config.ts e2e/acceptance/book-room/book-link.spec.ts",
       "code": 0,
       "output": "[WebServer] ⚠ Warning: Next.js ignored pnpm-lock.yaml in /Users/aatar because it is outside the current Git repository (/Users/aatar/Desktop/Repos/room-booking).\n[WebServer]  To use this directory, set `turbopack.root` in your Next.js config.\n[WebServer] \n\nRunning 1 test using 1 worker\n\n  ✓  1 [chromium] › e2e/acceptance/book-room/book-link.spec.ts:5:1 › each listed room has a link to book it (862ms)\n\n  1 passed (2.4s)",
-      "verdict": "pending",
-      "reason": "waiting for the evaluator"
+      "verdict": "pass",
+      "reason": "Dropping the room from the link fails the test. In the running app the links, also from a filtered list, opened /book with the right room and every other field empty, and rooms-link led back to /."
     },
     {
       "id": "AC-02",
@@ -56,8 +56,8 @@
       "run": "node_modules/.bin/playwright test -c e2e/playwright.config.ts e2e/acceptance/book-room/book.spec.ts",
       "code": 0,
       "output": "[WebServer] ⚠ Warning: Next.js ignored pnpm-lock.yaml in /Users/aatar because it is outside the current Git repository (/Users/aatar/Desktop/Repos/room-booking).\n[WebServer]  To use this directory, set `turbopack.root` in your Next.js config.\n[WebServer] \n\nRunning 1 test using 1 worker\n\n  ✓  1 [chromium] › e2e/acceptance/book-room/book.spec.ts:4:1 › a booking is made, confirmed and stored (862ms)\n\n  1 passed (2.4s)",
-      "verdict": "pending",
-      "reason": "waiting for the evaluator"
+      "verdict": "pass",
+      "reason": "Leaving out the trim or the insert fails the test. In the running app other names and titles (HTML, quotes, emoji) were confirmed and stored exactly, and the booking survived a server restart."
     },
     {
       "id": "AC-03",
@@ -69,8 +69,8 @@
       "run": "node_modules/.bin/playwright test -c e2e/playwright.config.ts e2e/acceptance/book-room/missing.spec.ts",
       "code": 0,
       "output": "[WebServer] ⚠ Warning: Next.js ignored pnpm-lock.yaml in /Users/aatar because it is outside the current Git repository (/Users/aatar/Desktop/Repos/room-booking).\n[WebServer]  To use this directory, set `turbopack.root` in your Next.js config.\n[WebServer] \n\nRunning 9 tests using 1 worker\n\n  ✓  1 [chromium] › e2e/acceptance/book-room/missing.spec.ts:16:3 › a booking without its room is refused (676ms)\n  ✓  2 [chromium] › e2e/acceptance/book-room/missing.spec.ts:16:3 › a booking without its name is refused (620ms)\n  ✓  3 [chromium] › e2e/acceptance/book-room/missing.spec.ts:16:3 › a booking without its name (only spaces) is refused (349ms)\n  ✓  4 [chromium] › e2e/acceptance/book-room/missing.spec.ts:16:3 › a booking without its title is refused (614ms)\n  ✓  5 [chromium] › e2e/acceptance/book-room/missing.spec.ts:16:3 › a booking without its title (only spaces) is refused (331ms)\n  ✓  6 [chromium] › e2e/acceptance/book-room/missing.spec.ts:16:3 › a booking without its day is refused (330ms)\n  ✓  7 [chromium] › e2e/acceptance/book-room/missing.spec.ts:16:3 › a booking without its start is refused (350ms)\n  ✓  8 [chromium] › e2e/acceptance/book-room/missing.spec.ts:16:3 › a booking without its end is refused (330ms)\n  ✓  9 [chromium] › e2e/acceptance/book-room/missing.spec.ts:24:1 › an empty form is refused with the first reason (326ms)\n\n  9 passed (5.4s)",
-      "verdict": "pending",
-      "reason": "waiting for the evaluator"
+      "verdict": "pass",
+      "reason": "Removing the name check fails the test, which asserts every missing field's reason and an empty table. In the app an empty form gave a refusal and a name of non-breaking spaces and tabs gave 'Enter your name.', with nothing stored."
     },
     {
       "id": "AC-04",
@@ -82,8 +82,8 @@
       "run": "node_modules/.bin/playwright test -c e2e/playwright.config.ts e2e/acceptance/book-room/length.spec.ts",
       "code": 0,
       "output": "[WebServer] ⚠ Warning: Next.js ignored pnpm-lock.yaml in /Users/aatar because it is outside the current Git repository (/Users/aatar/Desktop/Repos/room-booking).\n[WebServer]  To use this directory, set `turbopack.root` in your Next.js config.\n[WebServer] \n\nRunning 6 tests using 1 worker\n\n  ✓  1 [chromium] › e2e/acceptance/book-room/length.spec.ts:5:3 › 10:00 to 10:15 is made (681ms)\n  ✓  2 [chromium] › e2e/acceptance/book-room/length.spec.ts:5:3 › 08:00 to 12:00 is made (621ms)\n  ✓  3 [chromium] › e2e/acceptance/book-room/length.spec.ts:5:3 › 16:00 to 20:00 is made (543ms)\n  ✓  4 [chromium] › e2e/acceptance/book-room/length.spec.ts:20:3 › 10:00 to 10:00 is refused (609ms)\n  ✓  5 [chromium] › e2e/acceptance/book-room/length.spec.ts:20:3 › 10:00 to 09:45 is refused (626ms)\n  ✓  6 [chromium] › e2e/acceptance/book-room/length.spec.ts:20:3 › 08:00 to 12:15 is refused (333ms)\n\n  6 passed (4.9s)",
-      "verdict": "pending",
-      "reason": "waiting for the evaluator"
+      "verdict": "pass",
+      "reason": "Raising the maximum to 5 hours fails the test. In the app 11:30-11:45 and 19:45-20:00 were made, and the code compares minutes with no test-specific branch."
     },
     {
       "id": "AC-05",
@@ -95,8 +95,8 @@
       "run": "node_modules/.bin/playwright test -c e2e/playwright.config.ts e2e/acceptance/book-room/options.spec.ts",
       "code": 0,
       "output": "[WebServer] ⚠ Warning: Next.js ignored pnpm-lock.yaml in /Users/aatar because it is outside the current Git repository (/Users/aatar/Desktop/Repos/room-booking).\n[WebServer]  To use this directory, set `turbopack.root` in your Next.js config.\n[WebServer] \n\nRunning 1 test using 1 worker\n\n  ✓  1 [chromium] › e2e/acceptance/book-room/options.spec.ts:20:1 › the form offers the rooms, a date field and the quarter hours of the day (566ms)\n\n  1 passed (2.1s)",
-      "verdict": "pending",
-      "reason": "waiting for the evaluator"
+      "verdict": "pass",
+      "reason": "An extra 08:00 in the end list fails the test. The running form's accessibility tree showed the rooms and the quarter hours in order."
     },
     {
       "id": "AC-06",
@@ -108,8 +108,8 @@
       "run": "node_modules/.bin/playwright test -c e2e/playwright.config.ts e2e/acceptance/book-room/altered.spec.ts",
       "code": 0,
       "output": "[WebServer] ⚠ Warning: Next.js ignored pnpm-lock.yaml in /Users/aatar because it is outside the current Git repository (/Users/aatar/Desktop/Repos/room-booking).\n[WebServer]  To use this directory, set `turbopack.root` in your Next.js config.\n[WebServer] \n\nRunning 16 tests using 1 worker\n\n  ✓   1 [chromium] › e2e/acceptance/book-room/altered.spec.ts:36:3 › the server refuses the start \"10:07\" (end 11:00) (686ms)\n  ✓   2 [chromium] › e2e/acceptance/book-room/altered.spec.ts:36:3 › the server refuses the start \"07:45\" (end 11:00) (620ms)\n  ✓   3 [chromium] › e2e/acceptance/book-room/altered.spec.ts:36:3 › the server refuses the start \"11:15\" (end 11:00) (346ms)\n  ✓   4 [chromium] › e2e/acceptance/book-room/altered.spec.ts:36:3 › the server refuses the start \"10:xx\" (end 11:00) (616ms)\n  ✓   5 [chromium] › e2e/acceptance/book-room/altered.spec.ts:36:3 › the server refuses the end \"10:50\" (end 11:00) (364ms)\n  ✓   6 [chromium] › e2e/acceptance/book-room/altered.spec.ts:36:3 › the server refuses the end \"20:15\" (end 11:00) (331ms)\n  ✓   7 [chromium] › e2e/acceptance/book-room/altered.spec.ts:36:3 › the server refuses the end \"14:15\" (end 11:00) (531ms)\n  ✓   8 [chromium] › e2e/acceptance/book-room/altered.spec.ts:36:3 › the server refuses the room \"Room Z\" (end 11:00) (601ms)\n  ✓   9 [chromium] › e2e/acceptance/book-room/altered.spec.ts:36:3 › the server refuses the day \"2027-02-30\" (end 11:00) (329ms)\n  ✓  10 [chromium] › e2e/acceptance/book-room/altered.spec.ts:36:3 › the server refuses the day \"2027-03-14\" (end 11:00) (616ms)\n  ✓  11 [chromium] › e2e/acceptance/book-room/altered.spec.ts:36:3 › the server refuses the day \"2027-04-15\" (end 11:00) (531ms)\n  ✓  12 [chromium] › e2e/acceptance/book-room/altered.spec.ts:36:3 › the server refuses the name \"   \" (end 11:00) (603ms)\n  ✓  13 [chromium] › e2e/acceptance/book-room/altered.spec.ts:36:3 › the server refuses the title \"   \" (end 11:00) (328ms)\n  ✓  14 [chromium] › e2e/acceptance/book-room/altered.spec.ts:36:3 › the server refuses the name \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\" (end 11:00) (366ms)\n  ✓  15 [chromium] › e2e/acceptance/book-room/altered.spec.ts:36:3 › the server refuses the title \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\" (end 11:00) (597ms)\n  ✓  16 [chromium] › e2e/acceptance/book-room/altered.spec.ts:36:3 › the server refuses the start \"07:45\" (end 12:15) (354ms)\n\n  16 passed (9.3s)",
-      "verdict": "pending",
-      "reason": "waiting for the evaluator"
+      "verdict": "fail",
+      "reason": "With Room C already booked on 2027-03-16 10:00-11:00, a request whose day was changed on its way to '02027-03-16' (also '002027-03-16') was confirmed as 'Tuesday 16 March 2027' 10:00-11:00 and stored, so the room has two bookings at the same time; expected a refusal. parseDay in src/lib/booking-rules.ts accepts zero-padded years, while the overlap query in src/lib/bookings.ts compares the raw day text; the values the AC lists are all refused correctly."
     },
     {
       "id": "AC-07",
@@ -121,8 +121,8 @@
       "run": "node_modules/.bin/playwright test -c e2e/playwright.config.ts e2e/acceptance/book-room/past.spec.ts",
       "code": 0,
       "output": "[WebServer] ⚠ Warning: Next.js ignored pnpm-lock.yaml in /Users/aatar because it is outside the current Git repository (/Users/aatar/Desktop/Repos/room-booking).\n[WebServer]  To use this directory, set `turbopack.root` in your Next.js config.\n[WebServer] \n\nRunning 4 tests using 1 worker\n\n  ✓  1 [chromium] › e2e/acceptance/book-room/past.spec.ts:9:1 › a start earlier today is refused (672ms)\n  ✓  2 [chromium] › e2e/acceptance/book-room/past.spec.ts:16:1 › the day before is refused (332ms)\n  ✓  3 [chromium] › e2e/acceptance/book-room/past.spec.ts:23:1 › a start in the current minute is made (706ms)\n  ✓  4 [chromium] › e2e/acceptance/book-room/past.spec.ts:32:1 › a form sent after its start is refused (607ms)\n\n  4 passed (3.8s)",
-      "verdict": "pending",
-      "reason": "waiting for the evaluator"
+      "verdict": "pass",
+      "reason": "Removing the past rule fails the test. In the app a start of 11:30 was made at 11:30:59 and refused with 'This time has already passed.' at 11:31:00."
     },
     {
       "id": "AC-08",
@@ -134,8 +134,8 @@
       "run": "node_modules/.bin/playwright test -c e2e/playwright.config.ts e2e/acceptance/book-room/limit.spec.ts",
       "code": 0,
       "output": "[WebServer] ⚠ Warning: Next.js ignored pnpm-lock.yaml in /Users/aatar because it is outside the current Git repository (/Users/aatar/Desktop/Repos/room-booking).\n[WebServer]  To use this directory, set `turbopack.root` in your Next.js config.\n[WebServer] \n\nRunning 2 tests using 1 worker\n\n  ✓  1 [chromium] › e2e/acceptance/book-room/limit.spec.ts:4:1 › the 31st day ahead is refused (657ms)\n  ✓  2 [chromium] › e2e/acceptance/book-room/limit.spec.ts:11:1 › the 30th day ahead is made (362ms)\n\n  2 passed (2.5s)",
-      "verdict": "pending",
-      "reason": "waiting for the evaluator"
+      "verdict": "pass",
+      "reason": "A limit of 31 days fails the test. In the app the limit also held across a year end: on 20 December 2027, 19 January 2028 was made and 20 January was refused naming Wednesday 19 January 2028."
     },
     {
       "id": "AC-09",
@@ -147,8 +147,8 @@
       "run": "node_modules/.bin/playwright test -c e2e/playwright.config.ts e2e/acceptance/book-room/istanbul.spec.ts",
       "code": 0,
       "output": "[WebServer] ⚠ Warning: Next.js ignored pnpm-lock.yaml in /Users/aatar because it is outside the current Git repository (/Users/aatar/Desktop/Repos/room-booking).\n[WebServer]  To use this directory, set `turbopack.root` in your Next.js config.\n[WebServer] \n\nRunning 2 tests using 1 worker\n\n  ✓  1 [chromium] › e2e/acceptance/book-room/istanbul.spec.ts:7:1 › yesterday in Istanbul is refused, though it is still today elsewhere (855ms)\n  ✓  2 [chromium] › e2e/acceptance/book-room/istanbul.spec.ts:14:1 › the 30 days count from Istanbul's date (355ms)\n\n  2 passed (2.7s)",
-      "verdict": "pending",
-      "reason": "waiting for the evaluator"
+      "verdict": "pass",
+      "reason": "Using the server's own zone fails both tests. With the server and browser in New York, 15 April was refused at 23:59:50 on 15 March in Istanbul and made at 00:00:05 on the 16th."
     },
     {
       "id": "AC-10",
@@ -160,8 +160,8 @@
       "run": "node_modules/.bin/playwright test -c e2e/playwright.config.ts e2e/acceptance/book-room/overlap.spec.ts",
       "code": 0,
       "output": "[WebServer] ⚠ Warning: Next.js ignored pnpm-lock.yaml in /Users/aatar because it is outside the current Git repository (/Users/aatar/Desktop/Repos/room-booking).\n[WebServer]  To use this directory, set `turbopack.root` in your Next.js config.\n[WebServer] \n\nRunning 1 test using 1 worker\n\n  ✓  1 [chromium] › e2e/acceptance/book-room/overlap.spec.ts:16:1 › a booking that overlaps another in the room is refused (3.8s)\n\n  1 passed (5.3s)",
-      "verdict": "pending",
-      "reason": "waiting for the evaluator"
+      "verdict": "pass",
+      "reason": "Removing the overlap check, or naming the first stored instead of the earliest booking, fails the test. In the app 10:15-10:30 inside a booking was refused, also after a server restart; the bypass with an altered day is counted under AC-06."
     },
     {
       "id": "AC-11",
@@ -173,8 +173,8 @@
       "run": "node_modules/.bin/playwright test -c e2e/playwright.config.ts e2e/acceptance/book-room/no-overlap.spec.ts",
       "code": 0,
       "output": "[WebServer] ⚠ Warning: Next.js ignored pnpm-lock.yaml in /Users/aatar because it is outside the current Git repository (/Users/aatar/Desktop/Repos/room-booking).\n[WebServer]  To use this directory, set `turbopack.root` in your Next.js config.\n[WebServer] \n\nRunning 1 test using 1 worker\n\n  ✓  1 [chromium] › e2e/acceptance/book-room/no-overlap.spec.ts:4:1 › bookings that do not overlap are made (2.3s)\n\n  1 passed (3.8s)",
-      "verdict": "pending",
-      "reason": "waiting for the evaluator"
+      "verdict": "pass",
+      "reason": "Counting touching times as an overlap fails the test. In the app Room C 11:00-12:00 after 10:00-11:00, and Room D during a Room C booking, were made and stored."
     },
     {
       "id": "AC-12",
@@ -186,8 +186,8 @@
       "run": "node_modules/.bin/playwright test -c e2e/playwright.config.ts e2e/acceptance/book-room/simultaneous.spec.ts",
       "code": 0,
       "output": "[WebServer] ⚠ Warning: Next.js ignored pnpm-lock.yaml in /Users/aatar because it is outside the current Git repository (/Users/aatar/Desktop/Repos/room-booking).\n[WebServer]  To use this directory, set `turbopack.root` in your Next.js config.\n[WebServer] \n\nRunning 3 tests using 1 worker\n\n  ✓  1 [chromium] › e2e/acceptance/book-room/simultaneous.spec.ts:8:3 › of five simultaneous bookings of Room A, exactly one is made (1.3s)\n  ✓  2 [chromium] › e2e/acceptance/book-room/simultaneous.spec.ts:8:3 › of five simultaneous bookings of Room C, exactly one is made (896ms)\n  ✓  3 [chromium] › e2e/acceptance/book-room/simultaneous.spec.ts:8:3 › of five simultaneous bookings of Room E, exactly one is made (876ms)\n\n  3 passed (4.6s)",
-      "verdict": "pending",
-      "reason": "waiting for the evaluator"
+      "verdict": "pass",
+      "reason": "Removing the overlap check fails all three rounds. In the app, three rounds of 12 simultaneous overlapping bookings each gave one confirmation, one stored row, and refusals naming the confirmed time."
     },
     {
       "id": "AC-13",
@@ -199,8 +199,8 @@
       "run": "node_modules/.bin/playwright test -c e2e/playwright.config.ts e2e/acceptance/book-room/correct.spec.ts",
       "code": 0,
       "output": "[WebServer] ⚠ Warning: Next.js ignored pnpm-lock.yaml in /Users/aatar because it is outside the current Git repository (/Users/aatar/Desktop/Repos/room-booking).\n[WebServer]  To use this directory, set `turbopack.root` in your Next.js config.\n[WebServer] \n\nRunning 1 test using 1 worker\n\n  ✓  1 [chromium] › e2e/acceptance/book-room/correct.spec.ts:6:1 › a refused booking can be corrected and sent again (1.6s)\n\n  1 passed (3.1s)",
-      "verdict": "pending",
-      "reason": "waiting for the evaluator"
+      "verdict": "pass",
+      "reason": "Resetting the form after a refusal fails the test. In the app the fields kept the entered text, including spaces around the name, the error was rgb(179, 38, 30) in light and rgb(255, 180, 171) in dark as the token says, and a corrected booking was made."
     },
     {
       "id": "AC-14",
@@ -212,8 +212,8 @@
       "run": "node_modules/.bin/playwright test -c e2e/playwright.config.ts e2e/acceptance/book-room/unknown-room.spec.ts",
       "code": 0,
       "output": "[WebServer] ⚠ Warning: Next.js ignored pnpm-lock.yaml in /Users/aatar because it is outside the current Git repository (/Users/aatar/Desktop/Repos/room-booking).\n[WebServer]  To use this directory, set `turbopack.root` in your Next.js config.\n[WebServer] \n\nRunning 2 tests using 1 worker\n\n  ✓  1 [chromium] › e2e/acceptance/book-room/unknown-room.spec.ts:5:3 › /book?room=Room+Z opens the form with no room chosen (718ms)\n  ✓  2 [chromium] › e2e/acceptance/book-room/unknown-room.spec.ts:5:3 › /book opens the form with no room chosen (241ms)\n\n  2 passed (2.5s)",
-      "verdict": "pending",
-      "reason": "waiting for the evaluator"
+      "verdict": "pass",
+      "reason": "Falling back to Room A fails the test. In the app an empty, wrongly cased and NUL room in the address each chose none, with no booking-error."
     },
     {
       "id": "AC-15",
@@ -225,8 +225,8 @@
       "run": "node_modules/.bin/playwright test -c e2e/playwright.config.ts e2e/acceptance/book-room/double-press.spec.ts",
       "code": 0,
       "output": "[WebServer] ⚠ Warning: Next.js ignored pnpm-lock.yaml in /Users/aatar because it is outside the current Git repository (/Users/aatar/Desktop/Repos/room-booking).\n[WebServer]  To use this directory, set `turbopack.root` in your Next.js config.\n[WebServer] \n\nRunning 1 test using 1 worker\n\n  ✓  1 [chromium] › e2e/acceptance/book-room/double-press.spec.ts:4:1 › pressing the button twice makes one booking (1.8s)\n\n  1 passed (3.3s)",
-      "verdict": "pending",
-      "reason": "waiting for the evaluator"
+      "verdict": "pass",
+      "reason": "Removing the guards fails the test. In the app triple clicks at several speeds, and a double click with the page's script files blocked, each gave the confirmation and one stored row."
     },
     {
       "id": "AC-16",
@@ -238,8 +238,8 @@
       "run": "node_modules/.bin/playwright test -c e2e/playwright.config.ts e2e/acceptance/book-room/names.spec.ts",
       "code": 0,
       "output": "[WebServer] ⚠ Warning: Next.js ignored pnpm-lock.yaml in /Users/aatar because it is outside the current Git repository (/Users/aatar/Desktop/Repos/room-booking).\n[WebServer]  To use this directory, set `turbopack.root` in your Next.js config.\n[WebServer] \n\nRunning 1 test using 1 worker\n\n  ✓  1 [chromium] › e2e/acceptance/book-room/names.spec.ts:15:1 › the form can be used with assistive technology (801ms)\n\n  1 passed (2.3s)",
-      "verdict": "pending",
-      "reason": "waiting for the evaluator"
+      "verdict": "pass",
+      "reason": "Removing the alert role fails the test. The running form's accessibility tree showed the specified field and link names."
     },
     {
       "id": "AC-17",
@@ -251,8 +251,8 @@
       "run": "node_modules/.bin/playwright test -c e2e/playwright.config.ts e2e/acceptance/book-room/fresh-form.spec.ts",
       "code": 0,
       "output": "[WebServer] ⚠ Warning: Next.js ignored pnpm-lock.yaml in /Users/aatar because it is outside the current Git repository (/Users/aatar/Desktop/Repos/room-booking).\n[WebServer]  To use this directory, set `turbopack.root` in your Next.js config.\n[WebServer] \n\nRunning 1 test using 1 worker\n\n  ✓  1 [chromium] › e2e/acceptance/book-room/fresh-form.spec.ts:16:1 › following a book link again opens a fresh form (2.8s)\n\n  1 passed (4.3s)",
-      "verdict": "pending",
-      "reason": "waiting for the evaluator"
+      "verdict": "pass",
+      "reason": "Client-side navigation in place of the full page load fails the test. In the app, text typed and never sent was also gone after rooms-link and a book-link."
     },
     {
       "id": "AC-18",
@@ -264,8 +264,8 @@
       "run": "node_modules/.bin/playwright test -c e2e/playwright.config.ts e2e/acceptance/book-room/first-reason.spec.ts",
       "code": 0,
       "output": "[WebServer] ⚠ Warning: Next.js ignored pnpm-lock.yaml in /Users/aatar because it is outside the current Git repository (/Users/aatar/Desktop/Repos/room-booking).\n[WebServer]  To use this directory, set `turbopack.root` in your Next.js config.\n[WebServer] \n\nRunning 4 tests using 1 worker\n\n  ✓  1 [chromium] › e2e/acceptance/book-room/first-reason.spec.ts:17:3 › name and title: only the first reason is shown (670ms)\n  ✓  2 [chromium] › e2e/acceptance/book-room/first-reason.spec.ts:17:3 › title and order: only the first reason is shown (340ms)\n  ✓  3 [chromium] › e2e/acceptance/book-room/first-reason.spec.ts:17:3 › length and past: only the first reason is shown (365ms)\n  ✓  4 [chromium] › e2e/acceptance/book-room/first-reason.spec.ts:25:1 › past and overlap: only the first reason is shown (820ms)\n\n  4 passed (3.7s)",
-      "verdict": "pending",
-      "reason": "waiting for the evaluator"
+      "verdict": "pass",
+      "reason": "Checking the title before the name fails the test. In the app 11:07 to 10:00 gave only the quarter-hour reason and 00:00 to 04:15 only the opening-hours reason, as the table orders them."
     },
     {
       "id": "AC-19",
@@ -277,13 +277,13 @@
       "run": "node_modules/.bin/playwright test -c e2e/playwright.config.ts e2e/acceptance/book-room/text-length.spec.ts",
       "code": 0,
       "output": "[WebServer] ⚠ Warning: Next.js ignored pnpm-lock.yaml in /Users/aatar because it is outside the current Git repository (/Users/aatar/Desktop/Repos/room-booking).\n[WebServer]  To use this directory, set `turbopack.root` in your Next.js config.\n[WebServer] \n\nRunning 3 tests using 1 worker\n\n  ✓  1 [chromium] › e2e/acceptance/book-room/text-length.spec.ts:6:1 › a name of 80 characters and a title of 100 are stored whole (950ms)\n  ✓  2 [chromium] › e2e/acceptance/book-room/text-length.spec.ts:20:3 › a name of 81 characters is refused (357ms)\n  ✓  3 [chromium] › e2e/acceptance/book-room/text-length.spec.ts:20:3 › a title of 101 characters is refused (348ms)\n\n  3 passed (3.2s)",
-      "verdict": "pending",
-      "reason": "waiting for the evaluator"
+      "verdict": "pass",
+      "reason": "A maximum of 81 for the name fails the test. In the app a name of 80 emoji was made and one of 81 was refused with the right reason."
     }
   ],
   "signoffs": {},
   "evaluator": {
-    "ran": false,
-    "pending": true
+    "ran": true,
+    "at": "2026-12-28T10:08:08.673Z"
   }
 }
