@@ -80,6 +80,14 @@ async function Rooms({ searchParams }: Pick<PageProps<"/">, "searchParams">) {
                   </li>
                 ))}
               </ul>
+              {/* Not a Link: a full load always opens a fresh form, while Next.js keeps a left page's state. */}
+              <a
+                href={`/book?${new URLSearchParams({ room: room.name })}`}
+                className={styles.book}
+                data-testid="book-link"
+              >
+                Book {room.name}
+              </a>
             </li>
           ))}
         </ul>
