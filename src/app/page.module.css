@@ -70,7 +70,8 @@
 
 .input:focus-visible,
 .checkbox:focus-visible,
-.apply:focus-visible {
+.apply:focus-visible,
+.book:focus-visible {
   outline: 2px solid var(--color-accent-default);
   outline-offset: 2px;
 }
@@ -119,4 +120,10 @@
   color: var(--color-text-secondary);
   font-size: var(--typography-caption-font-size);
   line-height: var(--typography-caption-line-height);
+}
+
+.book {
+  display: inline-block;
+  margin-top: var(--spacing-md);
+  color: var(--color-accent-default);
 }
